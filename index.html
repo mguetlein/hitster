@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitster</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  img {
+    max-width: 80vw;
+    max-height: 50vh;
+    object-fit: contain;
+  }
+  p {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <img src="HITSTER_Unlocked.png" alt="Hitster">
+  <p id="msg">Lied startet gleich,<br>Bitte das Handy umdrehen</p>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+if (/^[A-Za-z0-9]{22}$/.test(id)) {
+  setTimeout(() => {
+    location.replace("https://open.spotify.com/track/" + id);
+  }, 3000);
+} else {
+  document.getElementById("msg").textContent = "Ungültige Karte";
+}
+</script>
+</body>
+</html>
