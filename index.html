@@ -17,10 +17,17 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24px;
     padding: 16px;
     box-sizing: border-box;
     text-align: center;
+  }
+  #link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    color: inherit;
+    text-decoration: none;
   }
   img {
     max-width: 80vw;
@@ -35,18 +42,29 @@
 </style>
 </head>
 <body>
-  <img src="HITSTER_Unlocked.png" alt="Hitster">
-  <p id="msg">Das Lied startet gleich,<br>Bitte das Handy umdrehen</p>
+  <a id="link">
+    <img src="HITSTER_Unlocked.png" alt="Hitster">
+    <p id="msg">Das Lied startet gleich,<br>Bitte das Handy umdrehen</p>
+  </a>
 
 <script>
 const id = new URLSearchParams(location.search).get("id");
+const isIPhone = /iPhone/.test(navigator.userAgent);
+const msg = document.getElementById("msg");
 
 if (/^[A-Za-z0-9]{22}$/.test(id)) {
-  setTimeout(() => {
-    location.replace("https://open.spotify.com/track/" + id);
-  }, 3000);
+  const url = "https://open.spotify.com/track/" + id;
+
+  if (isIPhone) {
+    msg.textContent = "Bitte auf diesen Text oder das Bild klicken und dann das Handy umdrehen.";
+    document.getElementById("link").href = url;
+  } else {
+    setTimeout(() => {
+      location.replace(url);
+    }, 3000);
+  }
 } else {
-  document.getElementById("msg").textContent = "Ungültige Karte";
+  msg.textContent = "Ungültige Karte";
 }
 </script>
 </body>
